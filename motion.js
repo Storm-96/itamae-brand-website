@@ -1,3 +1,24 @@
+
+/* GitHub Pages media path fix */
+for (const el of document.querySelectorAll(
+  '[src], [srcset], [poster], [data-src], meta[content]'
+)) {
+  for (const attr of ['src', 'srcset', 'poster', 'data-src', 'content']) {
+    const value = el.getAttribute(attr);
+    if (value && value.startsWith('media/')) {
+      el.setAttribute(attr, value.slice(6));
+    }
+  }
+}
+
+const heroVideo = document.querySelector('.hero video');
+if (heroVideo && !heroVideo.dataset.src) {
+  heroVideo.dataset.src =
+    matchMedia('(max-aspect-ratio: 4/5)').matches
+      ? 'portrait.mp4'
+      : 'wide.mp4';
+}
+
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const header=$('header'), toggle=$('.toggle')
