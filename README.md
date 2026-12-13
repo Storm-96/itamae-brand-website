@@ -27,3 +27,4 @@ This website is a creative design demonstration. Commercial features, ordering s
 Created for learning, experimentation, and portfolio development.
 
 **Designed by Ibrahim Siam.**
+Website deployment update.
